@@ -24,10 +24,12 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 - [ ] V1 Verify by rounds
 - [ ] V2 Commits and pushes depend on the verification
 - [ ] V3 Run the tests of the contract
-- [ ] V4 Test visible changes in a real browser
+- [ ] V4 Check your own screens in a browser
 - [ ] V5 Review your own work by dimensions
 - [ ] V6 Say which test data could not be guessed
 - [ ] V7 Run again the tests of anything changed after the verification
+- [ ] V8 Have a tester run the browser acceptance test, not you
+- [ ] V9 Show the tester's result to the developer before delivering
 
 ## integrate
 - [ ] I1 Bring the branch up to date and verify again
@@ -43,3 +45,4 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 - [ ] R3 Do not complete the Work Order
 - [ ] R4 Clean up what you created
 - [ ] R5 On permission or claim errors, do not retry in a loop
+- [ ] R6 Upload the tester's screenshots as evidence

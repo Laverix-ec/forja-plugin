@@ -5,9 +5,9 @@ import { GUIDES, read } from "./helpers.mjs";
 const CRITERIA = {
   start: ["002.1", "002.2", "002.3", "002.4", "002.5", "002.6", "002.7"],
   execute: ["003.1", "003.2", "003.6"],
-  verify: ["003.3", "003.4", "003.5"],
+  verify: ["003.3", "003.4", "003.5", "003.7", "003.8"],
   integrate: ["004.1", "004.2", "004.3", "004.4"],
-  report: ["004.5"],
+  report: ["004.5", "003.9"],
   safety: ["005.1", "005.2", "005.3", "005.4"],
 };
 const STEPS = { start: "S", execute: "E", verify: "V", integrate: "I", report: "R" };
@@ -19,7 +19,7 @@ const files = [
   ...GUIDES.map((g) => `guides/${g}`),
 ];
 
-test("each of the 22 criteria has its marker in its guide and only there", () => {
+test("each of the 25 criteria has its marker in its guide and only there", () => {
   let total = 0;
   for (const [guide, ids] of Object.entries(CRITERIA)) {
     for (const id of ids) {
@@ -31,7 +31,7 @@ test("each of the 22 criteria has its marker in its guide and only there", () =>
       }
     }
   }
-  assert.equal(total, 22);
+  assert.equal(total, 25);
 });
 
 test("each checklist step is in its guide and in the template", () => {
@@ -47,7 +47,7 @@ test("each checklist step is in its guide and in the template", () => {
     }
   }
   const templateIds = [...template.matchAll(/\] ([SEVIR]\d) /g)].length;
-  assert.equal(templateIds, 30);
+  assert.equal(templateIds, 33);
 });
 
 test("guides are in English", () => {
