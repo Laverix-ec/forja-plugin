@@ -6,12 +6,14 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 
 ## start
 - [ ] S1 Read the Work Order and its contract
-- [ ] S2 Create `.forja/WO-N/` and this checklist
-- [ ] S3 Check that this checkout is the repository of the Work Order
-- [ ] S4 Read the Project skills and check the contract against the code
-- [ ] S5 Take the Work Order and create the branch
-- [ ] S6 Tell the developer about overlaps with other Work Orders
-- [ ] S7 Isolated environment
+- [ ] S2 Check that this checkout is the repository of the Work Order
+- [ ] S3 Read the Project skills
+- [ ] S4 Create the worktree of the Work Order, and .forja/WO-N/ and this checklist in it
+- [ ] S5 Prepare the worktree: environment file, dependencies and test database
+- [ ] S6 Check the contract against the code of the worktree
+- [ ] S7 Take the Work Order and create the branch in the worktree
+- [ ] S8 Tell the developer about overlaps with other Work Orders
+- [ ] S9 One Work Order at a time
 
 ## execute
 - [ ] E1 Follow the Plan in order
@@ -43,6 +45,6 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 - [ ] R1 Report tests, delivery, findings and pull request to Forja
 - [ ] R2 Update the living documentation
 - [ ] R3 Do not complete the Work Order
-- [ ] R4 Clean up what you created
+- [ ] R4 Remove the worktree if it is clean and pushed, and clean up the rest
 - [ ] R5 On permission or claim errors, do not retry in a loop
 - [ ] R6 Upload the tester's screenshots as evidence
