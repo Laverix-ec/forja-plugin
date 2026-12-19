@@ -26,10 +26,11 @@ the Forja team. Do not improvise with other tools. The same list is in
 
 ## The cycle
 
-1. [start](guides/start.md): read the Work Order, its contract and the Project's
-   skills; check that the checkout is the repository of the Work Order, then
-   check the contract against the code; take the Work Order and create
-   the branch.
+1. [start](guides/start.md): read the Work Order and its contract; check that the
+   checkout is the repository of the Work Order; read the Project's skills;
+   create a worktree of its own from `origin` and prepare it; check the contract
+   against the code of the worktree; take the Work Order and create the branch
+   there.
 2. [execute](guides/execute.md): follow the Plan in order, with a checklist, and
    stop when the contract says so.
 3. [verify](guides/verify.md): verify by rounds, make commits depend on the
@@ -55,4 +56,6 @@ The checklist template is [templates/checklist.md](templates/checklist.md).
 - Local state of a Work Order lives in `.forja/WO-N/checklist.md` of the working
   copy, outside Git. It is not the source of truth: what matters is reported to
   Forja.
+- One Work Order, one worktree: never work a Work Order in the developer's
+  checkout (see [start](guides/start.md)).
 - Never complete a Work Order: someone else does it when reviewing.

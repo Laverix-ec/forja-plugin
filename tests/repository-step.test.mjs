@@ -4,17 +4,17 @@ import { read } from "./helpers.mjs";
 
 const start = read("src/forja/guides/start.md");
 const index = (text) => start.indexOf(text);
-const s3 = start.slice(index("**S3**"), index("**S4**"));
+const s2 = start.slice(index("**S2**"), index("**S3**"));
 
-test("S3 sits after S2 and before the step that lists skills", () => {
-  assert.ok(index("**S2**") !== -1);
+test("S2 sits after S1 and before the step that lists skills", () => {
+  assert.ok(index("**S1**") !== -1);
+  assert.ok(index("**S2**") > index("**S1**"));
+  assert.ok(index("**S2**") < index("list_skills"));
   assert.ok(index("**S3**") > index("**S2**"));
-  assert.ok(index("**S3**") < index("list_skills"));
-  assert.ok(index("**S4**") > index("**S3**"));
-  assert.ok(index("**S3**") < index("**S5**"));
+  assert.ok(index("**S2**") < index("**S7**"));
 });
 
-test("S3 names the comparison", () => {
+test("S2 names the comparison", () => {
   for (const text of [
     "git remote get-url origin",
     "repository",
@@ -24,21 +24,21 @@ test("S3 names the comparison", () => {
     "https://",
     "git@github.com:",
   ]) {
-    assert.ok(s3.includes(text), text);
+    assert.ok(s2.includes(text), text);
   }
 });
 
-test("S3 forbids taking the Work Order and skips without repository", () => {
-  assert.match(s3, /do not call `claim_work_order`/);
-  assert.match(s3, /\*\*stop\*\*/);
-  assert.ok(s3.includes("[SKIP] no repository"));
+test("S2 forbids taking the Work Order and skips without repository", () => {
+  assert.match(s2, /do not call `claim_work_order`/);
+  assert.match(s2, /\*\*stop\*\*/);
+  assert.ok(s2.includes("[SKIP] no repository"));
 });
 
-test("S3 deletes the checklist folder whenever it stops", () => {
-  const deletes = s3.match(/delete the `\.forja\/WO-N\/`/gi) ?? [];
-  assert.equal(deletes.length, 2);
+test("S2 creates nothing", () => {
+  assert.ok(!s2.includes(".forja"));
+  assert.ok(!s2.includes("worktree"));
 });
 
-test("the checklist has the S3 line naming the repository", () => {
-  assert.match(read("src/forja/templates/checklist.md"), /- \[ \] S3 .*repository/);
+test("the checklist has the S2 line naming the repository", () => {
+  assert.match(read("src/forja/templates/checklist.md"), /- \[ \] S2 .*repository/);
 });

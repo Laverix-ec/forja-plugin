@@ -35,7 +35,7 @@
     scenarios of its "Verification"), its criteria, and the Project's skill for
     browser tests, which the tester reads with `read_skill`. Find it with
     `list_skills` (category Development): the one whose `triggerDescription` says
-    it runs tests in a browser. If you read it in S4, it is still the tester's to
+    it runs tests in a browser. If you read it in S3, it is still the tester's to
     apply, not yours. The tester receives nothing about how it was built: not your
     plan, your diff, your notes or your checklist.
   - Who the tester is: if your tool has subagents, a separate subagent (as in

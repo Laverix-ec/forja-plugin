@@ -17,6 +17,13 @@
 - Shell brake: a word ending in the key-file suffix is denied only if it has a
   path, starts with ~ or is a file in the working directory, so code such as
   event.key passes (Forja WO-343).
+- Guides `start` and `report`: each Work Order is worked in a worktree of its own,
+  created from `origin` (from its branch when it already has one), without
+  changing the developer's branch or touching their changes; the developer copies
+  the environment file, the agent installs the dependencies and checks that the
+  tests use a database of their own before running them, `start` steps are
+  renumbered S1 to S9, and `report` R4 removes the worktree when it is clean and
+  pushed (Forja WO-454).
 
 ## 0.2.0
 

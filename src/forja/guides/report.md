@@ -25,8 +25,25 @@
 - **R2** Update the living documentation as the last step and in the same commit
   as the code (the way is in the Project's skills).
 - **R3** Do not complete the Work Order: someone else does it when reviewing.
-- **R4** Clean up what you created (worktree, test database, local branch) when
-  the developer confirms or the Project's skills ask for it.
+- **R4** <!-- AC-DEV-004.6 -->Remove the worktree you created (S4), alone and
+  without asking, **after R1 and R6** (R4 comes before R6 in the list but runs
+  last: R6 uploads the screenshots from the folder of the worktree). Do it from
+  the developer's checkout, never from inside the worktree, with
+  `git worktree remove <path>` without `--force`. Do **not** remove it, and tell
+  the developer why, if:
+  - Git refuses (changes not committed, or untracked files that are not
+    excluded);
+  - the branch has commits that `origin` lacks (`git -C <path> fetch origin <branch>`
+    followed by `git -C <path> rev-list --count origin/<branch>..HEAD` greater
+    than 0, or the `fetch` fails because the branch is not in `origin`);
+  - R6 said that a screenshot of the tester stayed only local (those that did not
+    fit in the 10 of a call): the worktree keeps them and removing it would lose
+    them.
+
+  The checklist goes with the worktree: what matters is already in the delivery
+  report (`[SKIP]` with its reason). The local branch and the test database are
+  still cleaned up only when the developer confirms or the Project's skills ask
+  for it.
 - **R5** If `deliver_work_order` or `record_test_run` answer with a permission
   error or say someone else holds the claim, do not retry in a loop: tell the
   developer.
