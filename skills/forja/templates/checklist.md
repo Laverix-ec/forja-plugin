@@ -7,11 +7,11 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 ## start
 - [ ] S1 Read the Work Order and its contract
 - [ ] S2 Check that this checkout is the repository of the Work Order
-- [ ] S3 Read the Project skills
+- [ ] S3 Read the Project skills and the documents of the contract, whole
 - [ ] S4 Create the worktree of the Work Order, and .forja/WO-N/ and this checklist in it
 - [ ] S5 Prepare the worktree: environment file, dependencies and test database
 - [ ] S6 Check the contract against the code of the worktree
-- [ ] S7 Take the Work Order and create the branch in the worktree
+- [ ] S7 Take the Work Order, create the branch in the worktree and read the Knowledge Base files it mentions
 - [ ] S8 Tell the developer about overlaps with other Work Orders
 - [ ] S9 One Work Order at a time
 

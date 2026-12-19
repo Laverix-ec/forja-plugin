@@ -36,7 +36,7 @@ test("W1 start has S1 to S9 in order and the checklist has their lines", () => {
     "- [ ] S4 Create the worktree of the Work Order, and .forja/WO-N/ and this checklist in it",
     "- [ ] S5 Prepare the worktree: environment file, dependencies and test database",
     "- [ ] S6 Check the contract against the code of the worktree",
-    "- [ ] S7 Take the Work Order and create the branch in the worktree",
+    "- [ ] S7 Take the Work Order, create the branch in the worktree",
     "- [ ] S8 Tell the developer about overlaps with other Work Orders",
     "- [ ] S9 One Work Order at a time",
     "- [ ] R4 Remove the worktree if it is clean and pushed, and clean up the rest",

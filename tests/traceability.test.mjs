@@ -5,7 +5,7 @@ import { GUIDES, read } from "./helpers.mjs";
 const CRITERIA = {
   start: [
     "002.1", "002.2", "002.3", "002.4", "002.5", "002.6", "002.7", "002.8", "002.9", "002.10",
-    "002.11", "002.12", "002.13", "002.14", "002.15", "002.18", "002.19",
+    "002.11", "002.12", "002.13", "002.14", "002.15", "002.16", "002.17", "002.18", "002.19", "002.20",
   ],
   execute: ["003.1", "003.2", "003.6"],
   verify: ["003.3", "003.4", "003.5", "003.7", "003.8"],
@@ -22,7 +22,7 @@ const files = [
   ...GUIDES.map((g) => `guides/${g}`),
 ];
 
-test("each of the 36 criteria has its marker in its guide and only there", () => {
+test("each of the 39 criteria has its marker in its guide and only there", () => {
   let total = 0;
   for (const [guide, ids] of Object.entries(CRITERIA)) {
     for (const id of ids) {
@@ -34,7 +34,7 @@ test("each of the 36 criteria has its marker in its guide and only there", () =>
       }
     }
   }
-  assert.equal(total, 36);
+  assert.equal(total, 39);
 });
 
 test("each checklist step is in its guide and in the template", () => {
