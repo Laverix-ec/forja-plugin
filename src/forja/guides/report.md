@@ -30,3 +30,29 @@
 - **R5** If `deliver_work_order` or `record_test_run` answer with a permission
   error or say someone else holds the claim, do not retry in a loop: tell the
   developer.
+- **R6** <!-- AC-DEV-003.9 -->When you deliver a Work Order with a browser test,
+  upload the tester's screenshots as evidence, with `create_evidence_upload` and
+  attached with `record_test_run`, as R1 does with any evidence. If the Work
+  Order has no screens or V8 is `[SKIP]`, mark `[SKIP]` with that reason.
+  - For each screenshot: `create_evidence_upload` (`fileName`, `sizeBytes`,
+    `mimeType` "image/png" or the real one), an immediate PUT to the URL with the
+    headers it returns (it expires in 5 minutes), and only then `record_test_run`.
+  - Attach them to the test of `tests[]` that covers those screens (the one of
+    kind "manual" or "demo" whose criteria are the screen ones; if there are
+    several, each screenshot goes with the test of the scenario it shows). Make
+    **one** `record_test_run` call per test: the tester's result and its
+    screenshots go together, because the latest record of a test is the one in
+    force and a later one without files would leave the evidence out. Do not
+    invent a test: if `tests[]` has none that covers the screens, upload nothing,
+    tell the developer and carry it as a pending item of the report.
+  - `result` is "passed" if the tester passed every scenario of that test and
+    "failed" if any failed. A doubtful or not-run scenario is **not** recorded as
+    "passed": say it in `note` and as a pending item of the report.
+  - Up to **10 files per call** (`attachments`): if there are more screenshots,
+    choose the ones at the checkpoint that proves each scenario (those of failed
+    scenarios first) and tell the developer what stayed only local. At most 20
+    uploaded and not yet linked: do not upload more than needed.
+  - Do not upload a screenshot that shows a password, a key or the real data of a
+    person: tell the developer instead.
+  - The `commit` is the one from `git rev-parse HEAD` right before the call, as
+    R1 says.

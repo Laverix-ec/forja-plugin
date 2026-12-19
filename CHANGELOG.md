@@ -8,6 +8,10 @@
 - Guide `verify` V7: run again the tests of what changed after the complete
   verification and say so in the delivery report.
 - Guide `execute` E5: in a Fix, the first commit is the test that fails.
+- Guides `verify` and `report`: the browser acceptance test of a Work Order with
+  screens is run by a tester agent, other than the one that implemented it and
+  with its own browser; the developer sees the result before delivery; the
+  tester's screenshots are uploaded as evidence to the Work Order (Forja WO-301).
 - Claude Code brakes (hooks/PreToolUse): deny reading secrets files with Read,
   Grep, Glob and shell commands, and pkill/pgrep with -f (Forja WO-302).
 - Shell brake: a word ending in the key-file suffix is denied only if it has a

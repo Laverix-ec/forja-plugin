@@ -33,7 +33,8 @@ the Forja team. Do not improvise with other tools. The same list is in
 2. [execute](guides/execute.md): follow the Plan in order, with a checklist, and
    stop when the contract says so.
 3. [verify](guides/verify.md): verify by rounds, make commits depend on the
-   result, and review your own work by dimensions.
+   result, review your own work by dimensions, and have a tester agent run the
+   browser acceptance test of a Work Order with screens.
 4. [integrate](guides/integrate.md): bring the branch up to date and resolve
    conflicts with fixed rules.
 5. [report](guides/report.md): report tests, delivery and findings to Forja and
