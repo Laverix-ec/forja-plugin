@@ -13,12 +13,12 @@ Forja applies on your next read without reinstalling this plugin.
 ## Step 0: check the tools
 
 Before anything else, list the tools of the Forja MCP server (`tools/list`, or
-what your tool offers for it) and compare them with the 13 this plugin needs:
+what your tool offers for it) and compare them with the 15 this plugin needs:
 
 `get_work_order`, `claim_work_order`, `release_work_order`, `record_test_run`,
 `create_evidence_upload`, `deliver_work_order`, `list_findings`,
 `report_finding`, `link_pull_request`, `comment_work_order`, `list_skills`,
-`read_skill` and `search_project`.
+`read_skill`, `search_project`, `read_document` and `read_source`.
 
 If one is missing, **stop**. Tell the developer to update the plugin or to warn
 the Forja team. Do not improvise with other tools. The same list is in
@@ -27,10 +27,10 @@ the Forja team. Do not improvise with other tools. The same list is in
 ## The cycle
 
 1. [start](guides/start.md): read the Work Order and its contract; check that the
-   checkout is the repository of the Work Order; read the Project's skills;
+   checkout is the repository of the Work Order; read the Project's skills and the documents of the contract;
    create a worktree of its own from `origin` and prepare it; check the contract
-   against the code of the worktree; take the Work Order and create the branch
-   there.
+   against the code of the worktree; take the Work Order, create the branch
+   there and read the Knowledge Base files it mentions.
 2. [execute](guides/execute.md): follow the Plan in order, with a checklist, and
    stop when the contract says so.
 3. [verify](guides/verify.md): verify by rounds, make commits depend on the

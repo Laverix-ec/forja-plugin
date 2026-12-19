@@ -13,11 +13,11 @@ reinstalling anything.
 ## Requirements
 
 Connect the Forja MCP server of your Project first (Forja shows how in Work
-Orders, "MCP"). The plugin needs these 13 tools and stops if one is missing:
+Orders, "MCP"). The plugin needs these 15 tools and stops if one is missing:
 `get_work_order`, `claim_work_order`, `release_work_order`, `record_test_run`,
 `create_evidence_upload`, `deliver_work_order`, `list_findings`,
 `report_finding`, `link_pull_request`, `comment_work_order`, `list_skills`,
-`read_skill` and `search_project`.
+`read_skill`, `search_project`, `read_document` and `read_source`.
 
 ## Install
 

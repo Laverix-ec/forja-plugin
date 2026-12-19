@@ -13,6 +13,8 @@
     "comment_work_order",
     "list_skills",
     "read_skill",
-    "search_project"
+    "search_project",
+    "read_document",
+    "read_source"
   ]
 }

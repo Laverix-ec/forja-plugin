@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { GUIDES, read, readJson } from "./helpers.mjs";
 
-// The 16 tools Forja registers: copy of KNOWN_TOOLS in
+// The 18 tools Forja registers: copy of KNOWN_TOOLS in
 // src/app/api/mcp/execution-contract.test.ts of Forja.
 const KNOWN_TOOLS = [
   "claim_work_order",
@@ -14,7 +14,9 @@ const KNOWN_TOOLS = [
   "list_findings",
   "list_my_work_orders",
   "list_skills",
+  "read_document",
   "read_skill",
+  "read_source",
   "record_test_run",
   "release_work_order",
   "report_finding",
@@ -29,9 +31,9 @@ const texts = ["SKILL", ...GUIDES.map((g) => `guides/${g}`)].map((f) =>
 );
 const guides = texts.slice(1);
 
-test("required-tools.json has exactly the 13 tools", () => {
-  assert.equal(required.length, 13);
-  assert.equal(new Set(required).size, 13);
+test("required-tools.json has exactly the 15 tools", () => {
+  assert.equal(required.length, 15);
+  assert.equal(new Set(required).size, 15);
   for (const tool of required) {
     assert.ok(KNOWN_TOOLS.includes(tool), tool);
   }

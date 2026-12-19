@@ -24,6 +24,11 @@
   tests use a database of their own before running them, `start` steps are
   renumbered S1 to S9, and `report` R4 removes the worktree when it is clean and
   pushed (Forja WO-454).
+- Guide `start`: read each document of the Project that the contract names, whole,
+  with `read_document`, and note as pending the ones that cannot be read; once the
+  Work Order is taken, read the Knowledge Base files it mentions with
+  `read_source`. The plugin now needs 15 tools: `read_document` and `read_source`
+  are added (Forja WO-455).
 
 ## 0.2.0
 
