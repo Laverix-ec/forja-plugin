@@ -10,10 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # The commit before the change, to compare the version.
+          fetch-depth: 2
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm test
+      - name: The version goes up when the plugin changes
+        run: node build/check-version.mjs HEAD^1
       - run: npm run build
       - name: Generated files are up to date
         run: git diff --exit-code && test -z "$(git status --porcelain)"

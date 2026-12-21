@@ -1,13 +1,10 @@
 # Changelog
 
-## 0.3.0
+## 0.4.0
 
-- Guide `safety` (new): rules that apply at every step: do not read secrets
-  files, do not get around a block, add files to a commit by exact path, stop
-  only your own processes (Forja WO-300).
-- Guide `verify` V7: run again the tests of what changed after the complete
-  verification and say so in the delivery report.
-- Guide `execute` E5: in a Fix, the first commit is the test that fails.
+The version stayed at 0.3.0 while these changes were merged, so a plugin already
+installed at 0.3.0 may not have them. Update to get them all.
+
 - Guides `verify` and `report`: the browser acceptance test of a Work Order with
   screens is run by a tester agent, other than the one that implemented it and
   with its own browser; the developer sees the result before delivery; the
@@ -29,6 +26,16 @@
   Work Order is taken, read the Knowledge Base files it mentions with
   `read_source`. The plugin now needs 15 tools: `read_document` and `read_source`
   are added (Forja WO-455).
+- CI fails when what people install changes and the version does not go up.
+
+## 0.3.0
+
+- Guide `safety` (new): rules that apply at every step: do not read secrets
+  files, do not get around a block, add files to a commit by exact path, stop
+  only your own processes (Forja WO-300).
+- Guide `verify` V7: run again the tests of what changed after the complete
+  verification and say so in the delivery report.
+- Guide `execute` E5: in a Fix, the first commit is the test that fails.
 
 ## 0.2.0
 

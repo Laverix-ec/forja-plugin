@@ -132,6 +132,12 @@ commit the generated files (`skills/`, `hooks/`, `scripts/`, `.claude-plugin/`,
 `.cursor-plugin/`, `.codex-plugin/`, `.agents/`). CI fails if they are not up to
 date.
 
+**Raise the version in every change to what people install** (the generated files
+above), with its section in `CHANGELOG.md`. Claude Code compares the version to
+decide if there is an update: without a new one, an installed plugin keeps the
+old guides. `npm run check-version` compares your commits with `origin/main`, and
+CI fails if the version does not go up.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
