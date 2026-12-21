@@ -1,11 +1,12 @@
 {
   "name": "forja-plugin",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "Forja plugin: the Forja method for the coding agents of developers.",
   "scripts": {
     "build": "node build/build.mjs",
+    "check-version": "node build/check-version.mjs",
     "test": "node --test tests/*.test.mjs"
   },
   "engines": {
