@@ -106,9 +106,10 @@ Know what they are:
   error and lets the action go on: the brake does not act.
 - **The secrets and process brakes block more than they need, on purpose.** A
   command that only mentions a secrets file name is denied too, for example
-  `grep -n ".env" README.md`. The one exception is `*.key`, which is also the end of common code: in a shell
-  command, a word ending in `.key` counts as a key file only if it has a path
-  (`certs/server.key`), starts with `~` or is a file that exists in the working
+  `grep -n ".env" README.md`. The one exception is `*.key`, which is also the
+  end of common code: in a shell command, a word ending in `.key` counts as a
+  key file only if it has a path (`certs/server.key`), starts with `~` or is a
+  file that exists in the working
   directory. So code such as `event.key` or `dataset.key`, and a Next dynamic
   segment such as `app/[...key]/route.ts`, pass. The working directory is the
   one before the command runs: a `cd` inside the same command is not followed
