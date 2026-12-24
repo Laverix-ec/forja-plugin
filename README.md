@@ -74,6 +74,7 @@ and tell you what was blocked.
 | Secrets, file tools | `Read`, `Grep` and `Glob` on a secrets file (by path, or by a glob that names one) | A1 |
 | Secrets, shell | a `Bash` or `PowerShell` command that has a secrets file name in it | A1 |
 | Process search | `pkill` or `pgrep` with `-f` or `--full` (also grouped, as in `-fa`) | A4 |
+| Closed pull request | `git push` to a branch that has pull requests when none of them is open (all closed or merged) | I5 |
 
 Secrets files are `.env` and `.env.*` (except `.env.example`, `.env.sample` and
 `.env.template`), `id_rsa*`, `id_ed25519*`, `id_ecdsa*`, `*.pem`, `*.key`,
@@ -82,6 +83,20 @@ Secrets files are `.env` and `.env.*` (except `.env.example`, `.env.sample` and
 any case. The list lives in `src/hooks/scripts/lib/secrets.mjs` and copies the
 one in Forja: if it changes there, update it by hand.
 
+The push brake asks GitHub, so it needs `gh` with a session and network. **If it
+cannot check, it does not deny**: it tells the agent that the pull request was
+not checked, and the written rule still applies. How it decides:
+
+- It looks at the branch and the directory of the command, not of the session: it
+  follows a `cd` with a literal path and `git -C`. It does not follow variables,
+  and it does not see a push inside a script, an alias or `bash -c`.
+- A branch that is the base of any pull request (such as `main` or `develop`) is
+  left out, and so are pull requests from a fork, deletions, tags, `--dry-run`,
+  `--all` and `--mirror`.
+- A branch you use again is free as soon as its new pull request is open.
+- A `deny` rule in your settings cannot express this one: it depends on the state
+  of the pull request.
+
 Know what they are:
 
 - **They exist only if you install the plugin from the Claude Code marketplace**
@@ -89,9 +104,9 @@ Know what they are:
   other tools keep the written rule only.
 - **They need Node on the `PATH`.** If it is missing, Claude Code shows a hook
   error and lets the action go on: the brake does not act.
-- **They block more than they need, on purpose.** A command that only mentions a
-  secrets file name is denied too, for example `grep -n ".env" README.md`. The
-  one exception is `*.key`, which is also the end of common code: in a shell
+- **The secrets and process brakes block more than they need, on purpose.** A
+  command that only mentions a secrets file name is denied too, for example
+  `grep -n ".env" README.md`. The one exception is `*.key`, which is also the end of common code: in a shell
   command, a word ending in `.key` counts as a key file only if it has a path
   (`certs/server.key`), starts with `~` or is a file that exists in the working
   directory. So code such as `event.key` or `dataset.key`, and a Next dynamic
