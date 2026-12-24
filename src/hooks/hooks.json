@@ -20,6 +20,11 @@
           {
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/block-process-search.mjs\""
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/push-guard.mjs\"",
+            "timeout": 15
           }
         ]
       }
