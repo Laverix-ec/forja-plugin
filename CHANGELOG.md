@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Claude Code brake: `git push` is denied when the pull request of the branch is
+  closed or merged; it is not denied when the state cannot be checked (rule I5,
+  Forja WO-303).
+
 ## 0.4.0
 
 The version stayed at 0.3.0 while these changes were merged, so a plugin already

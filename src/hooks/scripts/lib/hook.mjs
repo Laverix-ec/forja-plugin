@@ -24,16 +24,21 @@ export const readInput = async () => {
   }
 };
 
+// Blocks the tool call with a message of its own: stderr and exit code 2.
+export const block = (message) => {
+  process.stderr.write(`${message}\n`);
+  process.exitCode = 2;
+};
+
 // Denies the tool call: the message goes to stderr and the exit code is 2.
 // The message never carries file content or the whole command, and it does not
 // suggest an alternative that would get around the rule.
 export const deny = (rule, reason) => {
-  process.stderr.write(
+  block(
     `Blocked by the Forja plugin (rule ${rule}): ${reason} ` +
       "Stop and tell the developer what was blocked; do not retry it with another " +
       "command or another tool. This check blocks more than it strictly needs on " +
       "purpose: it can also block a command that only mentions the name. " +
-      "The rule is written in the Forja guide safety.md.\n"
+      "The rule is written in the Forja guide safety.md."
   );
-  process.exitCode = 2;
 };
