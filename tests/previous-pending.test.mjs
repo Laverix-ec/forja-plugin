@@ -47,6 +47,14 @@ test("P5 R1 tells the developer what a person had already closed", () => {
   has(["notApplied", "tell the developer", "Do not deliver again"]);
 });
 
+test("P7 R1 does R6 before delivering", () => {
+  has(["**R6 before delivering**"]);
+  assert.ok(
+    r1.indexOf("R6 before delivering") <
+      r1.indexOf("The delivery report and the move to review")
+  );
+});
+
 test("P6 the checklist line of R1 names the earlier pending items", () => {
   assert.ok(
     checklist.includes(

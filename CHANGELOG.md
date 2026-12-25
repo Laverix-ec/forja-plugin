@@ -7,6 +7,8 @@
   repeating it, and tell the developer about the ones a person had already
   closed (Forja WO-463). It needs a Forja that returns `openPendingItems`; with
   an older one the delivery goes as before.
+- Guide `report`: with a browser test, upload the screenshots (R6) before
+  delivering, so what is left pending goes in the same delivery.
 
 ## 0.5.0
 

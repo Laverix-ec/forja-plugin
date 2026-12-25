@@ -16,6 +16,9 @@
     `get_work_order`. If an equal finding exists, do not repeat it: add what is
     new as a comment with `comment_work_order`.
   - The pull request, linked with `link_pull_request`.
+  - With a browser test, do **R6 before delivering**: the screenshots go up with
+    the test results, and what R6 leaves pending goes in `items` of this same
+    delivery.
   - **Pending items of earlier deliveries**, right before delivering. Call
     `get_work_order` again (not the answer you got in S1) and read
     `openPendingItems`: the pending items still open from every earlier delivery.
