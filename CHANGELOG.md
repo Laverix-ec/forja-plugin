@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+- Guide `report`: before delivering again, answer for each pending item still
+  open from earlier deliveries (`openPendingItems`, `previousPending`), without
+  repeating it, and tell the developer about the ones a person had already
+  closed (Forja WO-463). It needs a Forja that returns `openPendingItems`; with
+  an older one the delivery goes as before.
+
 ## 0.5.0
 
 - Claude Code brake: `git push` is denied when the pull request of the branch is
