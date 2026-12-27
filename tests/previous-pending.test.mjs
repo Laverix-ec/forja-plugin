@@ -58,7 +58,7 @@ test("P7 R1 does R6 before delivering", () => {
 test("P6 the checklist line of R1 names the earlier pending items", () => {
   assert.ok(
     checklist.includes(
-      "- [ ] R1 Report tests, delivery, findings and pull request to Forja, answering for the earlier pending items\n"
+      "- [ ] R1 Report tests, delivery, findings and pull request to Forja, marking the findings you fixed and answering for the earlier pending items\n"
     )
   );
 });

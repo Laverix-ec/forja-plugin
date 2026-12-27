@@ -9,6 +9,7 @@
     "deliver_work_order",
     "list_findings",
     "report_finding",
+    "mark_finding_fixed",
     "link_pull_request",
     "comment_work_order",
     "list_skills",
