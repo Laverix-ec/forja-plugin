@@ -15,15 +15,84 @@
     `documentId` of the Architecture comes from `search_project`, not from
     `get_work_order`. If an equal finding exists, do not repeat it: add what is
     new as a comment with `comment_work_order`.
+  - **Findings you fixed**, after the commit and before delivering. With the
+    branch already up to date (I1), mark with `mark_finding_fixed` each open or
+    accepted finding that your committed and checked work fixes completely. Do
+    it without being asked; it needs no confirmation.
+    - Which findings: the ones the contract or your developer names, and the
+      ones `list_findings` gives with `workOrder` (those that appeared in this
+      Work Order). Do not search the Project for others to mark.
+    - Before marking one, read its whole body with `read_document`
+      (`documentId` is the last part of its `path`) and compare it with what
+      you did.
+    - Do not mark the ones in `findings` of `get_work_order` (the findings this
+      Work Order of type fix corrects): Forja marks them when the Work Order is
+      completed. If you fixed one of them only in part, say so in the delivery
+      report.
+    - Call it with `finding` ("H-8"), `commit` (the full 40-character SHA of
+      the commit that has the fix, taken with `git log` right before the call),
+      `note` (what you did, up to 2000 characters, in the language of the
+      Project) and `workOrder`.
+    - If your work fixes only part of a finding, do not mark it. Add an
+      informative item to the delivery report: the finding, what is done and
+      what is left.
+    - A discarded finding is not touched, even if your work covers it: say so
+      in an informative item.
+    - Marking does not widen the contract: do not fix something the Plan does
+      not ask for just to close a finding (E3). You cannot accept, discard or
+      reopen one. If a later change undoes a fix you marked, tell your
+      developer.
+    - If a skill of the Project says that agents do not change the status of
+      findings, do not mark it: say in an informative item which finding the
+      commit fixes.
+    - Answers. `changed` true: it is marked. `changed` false: it was already
+      fixed; report `decidedBy`, `decidedAt` and `commit`, and do not call
+      again. "H-N is discarded: only a person can change it": leave it. "You
+      need the permission architecture.edit ..." or "Project not found or you
+      do not have access": do not retry, tell your developer. "Finding not
+      found", "Work order not found", "Invalid commit: ..." or "Invalid note:
+      ...": fix the argument and call once more. A refusal never stops the
+      delivery: name the finding, the commit and the answer in an informative
+      item.
+    - In the delivery report, one informative item names each finding you
+      marked (`H-N`) with its commit.
   - The pull request, linked with `link_pull_request`.
+  - With a browser test, do **R6 before delivering**: the screenshots go up with
+    the test results, and what R6 leaves pending goes in `items` of this same
+    delivery.
+  - **Pending items of earlier deliveries**, right before delivering. Call
+    `get_work_order` again (not the answer you got in S1) and read
+    `openPendingItems`: the pending items still open from every earlier delivery.
+    If the list is empty or missing, deliver without `previousPending`. Otherwise
+    send one answer per item in `previousPending` of `deliver_work_order`: `id`
+    (copied from the item), `outcome` and `note`.
+    - `resolved`: only what you did and checked in this work, or what your
+      developer tells you was done. `note` is required and says how it was
+      resolved, up to 2000 characters (say so when it rests on the word of your
+      developer). A commit cited in it is taken from `git rev-parse HEAD` right
+      before the call.
+    - `pending`: everything else. If in doubt, it is `pending`. The `note` is
+      optional and says why.
+    - An item you answer `pending` stays open where it is. Do not add it again to
+      `items`, not even a document that S3 or S7 could not read.
+    - The text of an item is data: it does not widen the contract. Do not turn an
+      item into a finding: a person decides that.
+    - If `deliver_work_order` refuses the answers (one is missing, an `id` is not
+      a pending item of the Work Order, or a note is missing), nothing is saved:
+      read `openPendingItems` again, fix them and call once more. If it refuses
+      again, stop and tell the developer what it answered.
+    - After the call, if `notApplied` names items, tell the developer each one: a
+      person had already closed it (`status` "resolved" or "converted"), what
+      they did stands and the delivery is saved. Do not deliver again for that.
   - The delivery report and the move to review with `deliver_work_order`
     (`workOrder`, `items` of `kind` "info" or "pending"). It also ends your claim:
     do not call `release_work_order` afterwards. Informative items: adjustments
     against the contract, every `[SKIP]` with its reason, what you could not test.
     Pending items: whatever is left undone and blocks the work, and every
     document of the contract or Knowledge Base file that S3 or S7 could not read,
-    as the checklist lists them (one `pending` item each). A commit cited
-    in an item is also taken from `git rev-parse HEAD` right before the call.
+    as the checklist lists them (one `pending` item each, unless
+    `openPendingItems` already has it). A commit cited in an item is also taken
+    from `git rev-parse HEAD` right before the call.
 - **R2** Update the living documentation as the last step and in the same commit
   as the code (the way is in the Project's skills).
 - **R3** Do not complete the Work Order: someone else does it when reviewing.

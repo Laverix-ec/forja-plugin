@@ -13,12 +13,13 @@ Forja applies on your next read without reinstalling this plugin.
 ## Step 0: check the tools
 
 Before anything else, list the tools of the Forja MCP server (`tools/list`, or
-what your tool offers for it) and compare them with the 15 this plugin needs:
+what your tool offers for it) and compare them with the 16 this plugin needs:
 
 `get_work_order`, `claim_work_order`, `release_work_order`, `record_test_run`,
 `create_evidence_upload`, `deliver_work_order`, `list_findings`,
-`report_finding`, `link_pull_request`, `comment_work_order`, `list_skills`,
-`read_skill`, `search_project`, `read_document` and `read_source`.
+`report_finding`, `mark_finding_fixed`, `link_pull_request`,
+`comment_work_order`, `list_skills`, `read_skill`, `search_project`,
+`read_document` and `read_source`.
 
 If one is missing, **stop**. Tell the developer to update the plugin or to warn
 the Forja team. Do not improvise with other tools. The same list is in

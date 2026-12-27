@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0
+
+- Guide `report`: before delivering again, answer for each pending item still
+  open from earlier deliveries (`openPendingItems`, `previousPending`), without
+  repeating it, and tell the developer about the ones a person had already
+  closed (Forja WO-463).
+- Guide `report`: with a browser test, upload the screenshots (R6) before
+  delivering, so what is left pending goes in the same delivery.
+- Guide `report`: when the committed work fixes all of a finding, mark it with
+  `mark_finding_fixed`, without being asked, and name it in the delivery report;
+  a partial fix is reported and left open (Forja WO-482).
+- The plugin now needs 16 tools: `mark_finding_fixed` is added. It needs Forja
+  0.20.0 or later: with an older one, step 0 stops.
+
 ## 0.5.0
 
 - Claude Code brake: `git push` is denied when the pull request of the branch is

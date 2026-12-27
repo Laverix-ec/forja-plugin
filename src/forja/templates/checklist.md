@@ -42,7 +42,7 @@ as `[ ]`. Each `[SKIP]` goes to the delivery report as an informative item.
 - [ ] I6 Open and link the pull request
 
 ## report
-- [ ] R1 Report tests, delivery, findings and pull request to Forja
+- [ ] R1 Report tests, delivery, findings and pull request to Forja, marking the findings you fixed and answering for the earlier pending items
 - [ ] R2 Update the living documentation
 - [ ] R3 Do not complete the Work Order
 - [ ] R4 Remove the worktree if it is clean and pushed, and clean up the rest
