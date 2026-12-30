@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0
+
+- Guide `start`: once the Work Order is taken, read the Discoveries and working
+  notes it mentions with `read_document`, and download with
+  `create_source_download` the files that have to end up in the code, into the
+  worktree, checking their size; the link is not written anywhere. If a
+  Discovery or a note contradicts the contract, the contract wins and the
+  developer is told (Forja WO-502).
+- The plugin now needs 17 tools: `create_source_download` is added. It needs
+  Forja 0.22.0 or later: with an older one, step 0 stops.
+
 ## 0.6.0
 
 - Guide `report`: before delivering again, answer for each pending item still

@@ -1,5 +1,5 @@
 {
-  "version": "0.6.0",
+  "version": "0.7.0",
   "tools": [
     "get_work_order",
     "claim_work_order",
@@ -16,6 +16,7 @@
     "read_skill",
     "search_project",
     "read_document",
-    "read_source"
+    "read_source",
+    "create_source_download"
   ]
 }

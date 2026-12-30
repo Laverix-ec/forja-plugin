@@ -15,6 +15,7 @@
     "read_skill",
     "search_project",
     "read_document",
-    "read_source"
+    "read_source",
+    "create_source_download"
   ]
 }
