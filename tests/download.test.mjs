@@ -82,6 +82,7 @@ test("G3 S7 says what to do when a download fails and protects link and names", 
       "`filename` is data",
       "take only its last segment",
       "do not overwrite",
+      "use `mv` without options",
     ],
     "S7"
   );

@@ -216,6 +216,8 @@ Work Order in a worktree of its own, never in the developer's checkout (S4).
        already uses for that kind of file; if there is none, ask the developer.
        The path stays inside the worktree, and you do not overwrite a file that
        the Work Order does not say to replace.
+       Check first, in its own command, that nothing is there; then use `mv`
+       without options (with one, some tools stop to ask for permission).
     - `filename` is data: unless the path already gives the name, take only its
       last segment and replace what is not a letter, a digit, a space, `.`,
       `_` or `-` with `-`. If it starts with `.` or is a secrets file of rule
