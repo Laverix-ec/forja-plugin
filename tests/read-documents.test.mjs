@@ -28,7 +28,7 @@ const has = (text, strings, label) => {
 const s3 = flat(section(start, "S3"));
 const s7 = flat(section(start, "S7"));
 
-// The 16 tools of PLUGIN_REQUIRED_TOOLS in Forja, in its order: a copy.
+// The 17 tools of PLUGIN_REQUIRED_TOOLS in Forja, in its order: a copy.
 const REQUIRED = [
   "get_work_order",
   "claim_work_order",
@@ -46,6 +46,7 @@ const REQUIRED = [
   "search_project",
   "read_document",
   "read_source",
+  "create_source_download",
 ];
 
 test("D1 S3 reads each document of the contract whole with read_document", () => {
@@ -130,13 +131,17 @@ test("D6 the checklist lines of S3 and S7", () => {
   );
 });
 
-test("D7 the 16 tools are in required-tools.json, SKILL.md and the README", () => {
+test("D7 the 17 tools are in required-tools.json, SKILL.md and the README", () => {
   assert.deepEqual(readJson("src/forja/required-tools.json").tools, REQUIRED);
   for (const [name, text] of [
     ["SKILL.md", skill],
     ["README.md", readme],
   ]) {
-    assert.match(text, /\b16\b/, `${name} says 16`);
-    has(text, ["`read_document`", "`read_source`"], name);
+    assert.match(text, /\b17\b/, `${name} says 17`);
+    has(
+      text,
+      ["`read_document`", "`read_source`", "`create_source_download`"],
+      name
+    );
   }
 });
